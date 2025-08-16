@@ -1,0 +1,250 @@
+:root{
+  /* Paleta "sello" oscuro */
+  --bg:#f3f4f6;
+  --text:#23262d;
+  --muted:#6b7280;
+  --primary:#3dd6a1;           /* menta (acento) */
+  --card:#1f2331;              /* tarjetas oscuras */
+  --header:#2a2f3f;            /* header/footer */
+  --sidebar:#1b1e2b;           /* sidebar */
+  --sidebar-hover:#2a2e40;
+
+  --radius:12px;
+  --gap:16px;
+  --sidebar-collapsed:72px;
+  --sidebar-expanded:260px;
+
+  --font:'Segoe UI', system-ui, -apple-system, Arial, sans-serif;
+}
+
+/* Reset */
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+body{background:var(--bg);color:var(--text);font-family:var(--font)}
+
+/* Skip to content (a11y) */
+.skip-link{position:absolute;left:-9999px;top:auto;overflow:hidden}
+.skip-link:focus{left:8px;top:8px;background:#fff;padding:8px 12px;border-radius:8px;z-index:9999}
+
+/* Grid principal */
+.layout{
+  min-height:100vh;
+  display:grid;
+  grid-template-areas:
+    "sidebar header"
+    "sidebar main"
+    "sidebar footer";
+  grid-template-columns:auto 1fr;
+  grid-template-rows:auto 1fr auto;
+  position: relative;
+}
+
+/* ===== Sidebar ===== */
+.sidebar{
+  grid-area:sidebar;
+  background:var(--sidebar);color:#fff;
+  display:flex;flex-direction:column;
+  padding:16px 8px;
+  width:var(--sidebar-collapsed);
+  transition:width .28s ease;
+  overflow:hidden;
+}
+.sidebar .logo{display:flex;align-items:center;gap:10px;padding:8px 12px;margin-bottom:8px}
+.sidebar .logo i{font-size:20px}
+.sidebar .logo-text{opacity:0;white-space:nowrap;transition:opacity .2s ease}
+
+.sidebar nav ul{list-style:none;margin-top:8px}
+.sidebar nav li{margin:4px 0}
+.sidebar nav a{
+  display:flex;align-items:center;gap:12px;
+  padding:10px 12px;border-radius:8px;color:#fff;
+  transition:background .2s ease, transform .2s ease;
+  outline-offset:2px;
+}
+.sidebar nav a i{font-size:18px;min-width:18px;text-align:center}
+.sidebar nav a:hover,.sidebar nav a:focus{background:var(--sidebar-hover)}
+.sidebar .link-text{opacity:0;white-space:nowrap;transition:opacity .2s ease}
+
+/* Botón cerrar dentro del sidebar (solo móvil) */
+.sidebar .close-btn {
+  display: none;
+  align-self: flex-end;
+  font-size: 22px;
+  cursor: pointer;
+  background: none;
+  border: none;
+  color: white;
+  margin-bottom: 10px;
+}
+
+/* En desktop con mouse: expandir al hover */
+@media (hover:hover) and (pointer:fine){
+  .sidebar:hover{width:var(--sidebar-expanded)}
+  .sidebar:hover .logo-text,
+  .sidebar:hover .link-text{opacity:1}
+}
+
+/* ===== Header ===== */
+.header{
+  grid-area:header;background:var(--header);color:#fff;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:18px clamp(12px,3vw,28px);
+  position:relative;
+}
+.header h1{font-size:clamp(20px,3.4vw,36px);font-weight:800;letter-spacing:.3px}
+.header .user-info{display:flex;align-items:center;gap:10px;opacity:.95}
+
+/* Botón hamburguesa */
+.hamburger{display:none;cursor:pointer;font-size:22px;line-height:1}
+
+/* ===== Main ===== */
+.main{
+  grid-area:main;
+  padding: clamp(12px, 2.5vw, 28px);
+  display:grid;gap:var(--gap);
+}
+
+/* Tarjetas KPI oscuras */
+.cards{
+  display:grid;gap:var(--gap);
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+.card{
+  background:var(--card);color:#fff;border-radius:var(--radius);
+  padding:16px 18px;box-shadow:0 2px 8px rgba(0,0,0,.15);
+  transition:transform .2s ease, box-shadow .2s ease;
+}
+.card h3{font-size:16px;margin-bottom:6px}
+.card p{font-weight:700;font-size:22px}
+.card:hover{transform:translateY(-3px);box-shadow:0 6px 18px rgba(0,0,0,.2)}
+
+/* Contenedor de gráficas */
+.charts-grid{
+  display:grid;gap:var(--gap);
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+}
+
+/* Tarjeta clara para charts */
+.card-white{
+  background:#fff;border-radius:var(--radius);padding:16px 18px;
+  box-shadow:0 2px 8px rgba(0,0,0,.08);
+}
+.card-white h2{font-size:18px;margin-bottom:10px;color:var(--text)}
+
+/* Barras */
+.bar-chart{width:100%;height:auto}
+.bar-chart .b1{fill:#3498db}
+.bar-chart .b2{fill:#2ecc71}
+.bar-chart .b3{fill:#e67e22}
+.bar-chart .b4{fill:#9b59b6}
+.bar-chart .b5{fill:#f1c40f}
+.bar-chart .b6{fill:#e74c3c}
+
+/* Línea */
+.line-chart{width:100%;height:auto}
+
+/* Donuts */
+.donuts h2{margin-bottom:10px}
+.donut-grid{
+  list-style:none;display:grid;gap:14px;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+}
+.donut-grid li{text-align:center}
+.donut{
+  --size: 92px;
+  --track: #eef2f7;
+  --progress: var(--primary);
+  width:var(--size); height:var(--size); margin:0 auto 8px;
+  border-radius:50%;
+  background:
+    conic-gradient(var(--progress) var(--pct), var(--track) 0);
+  display:grid;place-items:center;
+  position:relative;
+}
+.donut::after{
+  content:""; position:absolute; inset:10px; border-radius:50%;
+  background:#fff;
+}
+.donut span{position:relative;font-weight:700;color:var(--text)}
+
+/* Tabla */
+.table-section{background:#fff;border-radius:var(--radius);padding:16px 18px}
+.table-section h2{font-size:18px;margin-bottom:10px;color:var(--muted)}
+.table-wrapper{overflow:auto;border-radius:10px}
+table{width:100%;border-collapse:collapse;color:#fff}
+thead th{
+  background:var(--primary);color:#000;padding:12px 10px;text-align:left
+}
+tbody td{
+  background:#2a2f3f;padding:14px 10px;border-bottom:1px solid rgba(255,255,255,.06)
+}
+tbody tr:nth-child(even) td{background:#32384b}
+tbody tr:last-child td{border-bottom:0}
+
+/* Footer */
+.footer{
+  grid-area:footer;background:var(--header);color:#fff;
+  display:flex;align-items:center;justify-content:center;
+  padding:10px 12px;font-size:14px
+}
+
+/* ===== Responsividad ===== */
+@media (max-width: 900px){
+  .layout {
+    grid-template-areas:
+      "header"
+      "main"
+      "footer";
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: -260px;
+    height: 100%;
+    width: var(--sidebar-expanded);
+    z-index: 1000;
+    transition: left 0.3s ease;
+    overflow-y: auto;
+  }
+
+  /* Botón de cerrar visible en móvil */
+  .sidebar .close-btn {
+    display: block;
+  }
+
+  /* Mostrar sidebar */
+  #nav-toggle:checked ~ .layout .sidebar {
+    left: 0;
+  }
+
+  /* Overlay */
+  #nav-toggle:checked ~ .layout::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.4);
+    z-index: 900;
+  }
+
+  /* Botón hamburguesa visible */
+  .hamburger {
+    display: block;
+    margin-right: 8px;
+  }
+
+  .sidebar .logo-text,
+  .sidebar .link-text {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 640px){
+  .cards,
+  .charts-grid {
+    grid-template-columns:1fr;
+  }
+}

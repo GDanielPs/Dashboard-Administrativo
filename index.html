@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Admin Dashboard</title>
+  <link rel="stylesheet" href="styles.css" />
+  <!-- Iconos -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+</head>
+<body>
+  <!-- Toggle sin JS para móvil -->
+  <input type="checkbox" id="nav-toggle" hidden>
+
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <div class="layout">
+    <!-- Sidebar -->
+    <aside class="sidebar" role="navigation" aria-label="Navegación principal">
+      <label for="nav-toggle" class="close-btn">✖</label>
+      <div class="logo">
+        <i class="fas fa-chart-line" aria-hidden="true"></i>
+        <span class="logo-text">MiSistema</span>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="#"><i class="fas fa-house" aria-hidden="true"></i><span class="link-text">Inicio</span></a></li>
+          <li><a href="#"><i class="fas fa-box-open" aria-hidden="true"></i><span class="link-text">Inventario</span></a></li>
+          <li><a href="#"><i class="fas fa-chart-line" aria-hidden="true"></i><span class="link-text">Ventas</span></a></li>
+          <li><a href="#"><i class="fas fa-users" aria-hidden="true"></i><span class="link-text">Usuarios</span></a></li>
+          <li><a href="#"><i class="fas fa-gear" aria-hidden="true"></i><span class="link-text">Configuración</span></a></li>
+        </ul>
+      </nav>
+    </aside>
+
+
+
+    <!-- Header -->
+    <header class="header" role="banner">
+      <!-- Botón hamburguesa solo visible en móvil -->
+      <label for="nav-toggle" class="hamburger" aria-label="Abrir/cerrar menú">
+        <i class="fas fa-bars" aria-hidden="true"></i>
+      </label>
+      <h1>Panel de Administración</h1>
+      <div class="user-info">
+        <i class="fa-regular fa-circle-user" aria-hidden="true"></i>
+        <span>Hola, Admin</span>
+      </div>
+    </header>
+
+    <!-- Main -->
+    <main id="contenido" class="main" role="main">
+      <!-- Tarjetas -->
+      <section class="cards" aria-label="Resumen de métricas">
+        <article class="card"><h3>Ventas</h3><p>$12,340</p></article>
+        <article class="card"><h3>Usuarios</h3><p>345</p></article>
+        <article class="card"><h3>Inventario</h3><p>89 items</p></article>
+      </section>
+
+      <!-- Gráficas: Bar + Line + Donuts (todo sin JS) -->
+      <section class="charts-grid" aria-label="Gráficas principales">
+        <!-- Barras -->
+        <article class="chart card-white" aria-labelledby="graf-barras-tit">
+          <h2 id="graf-barras-tit">Ventas por Mes</h2>
+          <svg viewBox="0 0 520 220" class="bar-chart" role="img" aria-label="Gráfico de barras">
+            <desc>Valores de ejemplo de enero a junio</desc>
+            <line x1="50" y1="15" x2="50" y2="190" stroke="#222" stroke-width="2"/>
+            <line x1="50" y1="190" x2="500" y2="190" stroke="#222" stroke-width="2"/>
+            <rect x="70"  y="110" width="40" height="80"  class="b1"/>
+            <rect x="130" y="70"  width="40" height="120" class="b2"/>
+            <rect x="190" y="90"  width="40" height="100" class="b3"/>
+            <rect x="250" y="55"  width="40" height="135" class="b4"/>
+            <rect x="310" y="80"  width="40" height="110" class="b5"/>
+            <rect x="370" y="100" width="40" height="90"  class="b6"/>
+            <text x="72"  y="205">Ene</text>
+            <text x="132" y="205">Feb</text>
+            <text x="192" y="205">Mar</text>
+            <text x="252" y="205">Abr</text>
+            <text x="312" y="205">May</text>
+            <text x="372" y="205">Jun</text>
+          </svg>
+        </article>
+
+        <!-- Línea -->
+        <article class="chart card-white" aria-labelledby="graf-linea-tit">
+          <h2 id="graf-linea-tit">Tendencia diaria</h2>
+          <svg viewBox="0 0 520 220" class="line-chart" role="img" aria-label="Gráfico de línea">
+            <desc>Serie de 10 puntos de ejemplo</desc>
+            <!-- ejes -->
+            <line x1="40" y1="20" x2="40" y2="190" stroke="#222" stroke-width="2"/>
+            <line x1="40" y1="190" x2="500" y2="190" stroke="#222" stroke-width="2"/>
+            <!-- área -->
+            <polyline points="40,150 90,120 140,130 190,100 240,120 290,110 340,140 390,130 440,160 500,140"
+                      fill="rgba(77, 172, 239, 0.25)" stroke="none"/>
+            <!-- línea -->
+            <polyline points="40,150 90,120 140,130 190,100 240,120 290,110 340,140 390,130 440,160 500,140"
+                      fill="none" stroke="#4cafef" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+            <!-- puntos -->
+            <g fill="#4cafef">
+              <circle cx="90" cy="120" r="4"/><circle cx="140" cy="130" r="4"/>
+              <circle cx="190" cy="100" r="4"/><circle cx="240" cy="120" r="4"/>
+              <circle cx="290" cy="110" r="4"/><circle cx="340" cy="140" r="4"/>
+              <circle cx="390" cy="130" r="4"/><circle cx="440" cy="160" r="4"/>
+              <circle cx="500" cy="140" r="4"/>
+            </g>
+          </svg>
+        </article>
+
+        <!-- Donuts (conic-gradient, sin JS) -->
+        <article class="donuts card-white" aria-labelledby="donuts-tit">
+          <h2 id="donuts-tit">KPIs</h2>
+          <ul class="donut-grid" role="list">
+            <li>
+              <div class="donut" style="--pct:75%"><span>75%</span></div>
+              <p>Objetivo Ventas</p>
+            </li>
+            <li>
+              <div class="donut" style="--pct:52%"><span>52%</span></div>
+              <p>Cumplimiento Stock</p>
+            </li>
+            <li>
+              <div class="donut" style="--pct:90%"><span>90%</span></div>
+              <p>Satisfacción</p>
+            </li>
+          </ul>
+        </article>
+      </section>
+
+      <!-- Tabla -->
+      <section class="table-section" aria-labelledby="titulo-tabla">
+        <h2 id="titulo-tabla">Últimas Ventas</h2>
+        <div class="table-wrapper" role="region" aria-label="Tabla de últimas ventas" tabindex="0">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Producto</th>
+                <th scope="col">Cantidad</th>
+                <th scope="col">Precio</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Producto A</td><td>3</td><td>$50</td></tr>
+              <tr><td>Producto B</td><td>5</td><td>$150</td></tr>
+              <tr><td>Producto C</td><td>2</td><td>$80</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer" role="contentinfo">
+      <p>© 2025 Daniel Patiño — Todos los derechos reservados</p>
+    </footer>
+  </div>
+</body>
+</html>
